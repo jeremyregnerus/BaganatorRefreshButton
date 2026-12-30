@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Baganator |cFF94D7FFRefresh Button|r
+## Notes: Manual Categories refresh, Change Layout and Sort bindings for WoW Forever.
+## Author: Custom companion addon
+## Version: 0.9.5
+## Dependencies: Baganator
+## SavedVariables: BaganatorRefreshButtonDB
+
+Main.lua
