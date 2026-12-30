@@ -2,4 +2,10 @@
     <Binding name="BAGANATOR_REFRESH_BUTTON_REFRESH" category="Baganator Refresh Button" header="BAGANATOR_REFRESH_BUTTON">
         BaganatorRefreshButton_Refresh()
     </Binding>
+    <Binding name="BAGANATOR_REFRESH_BUTTON_CHANGE_LAYOUT" category="Baganator Refresh Button" header="BAGANATOR_REFRESH_BUTTON">
+        BaganatorRefreshButton_ChangeLayout()
+    </Binding>
+    <Binding name="BAGANATOR_REFRESH_BUTTON_SORT" category="Baganator Refresh Button" header="BAGANATOR_REFRESH_BUTTON">
+        BaganatorRefreshButton_Sort()
+    </Binding>
 </Bindings>

@@ -1,11 +1,13 @@
--- Baganator Refresh Button v0.9.2 -- WoW Forever
+-- Baganator Refresh Button v0.9.4 -- WoW Forever
 -- Manual in-place Categories view refresh.  No changes to inventory slots.
 
-local VERSION = "0.9.2"
+local VERSION = "0.9.4"
 local GLYPH_PATH = "Interface\\AddOns\\BaganatorRefreshButton\\Assets\\RefreshGlyph.tga"
 
 BINDING_HEADER_BAGANATOR_REFRESH_BUTTON = "Baganator Refresh Button"
 BINDING_NAME_BAGANATOR_REFRESH_BUTTON_REFRESH = "Refresh"
+BINDING_NAME_BAGANATOR_REFRESH_BUTTON_CHANGE_LAYOUT = "Change Layout"
+BINDING_NAME_BAGANATOR_REFRESH_BUTTON_SORT = "Sort"
 
 -- Baganator 868's Recent category header handles left-click by calling
 -- addonTable.NewItems:ForceClearNewItemsForTimeout(). The addonTable namespace
@@ -29,6 +31,28 @@ function BaganatorRefreshButton_Refresh()
         registry:TriggerEvent("RefreshStateChange", { [2] = true, [128] = true })
     end
 end
+
+
+-- Toggle only the backpack view. Baganator's built-in /bgr swap toggles
+-- both backpack and bank, so use the active profile's bag_view_type value
+-- and Baganator's own config slash handler to update the backpack setting.
+function BaganatorRefreshButton_ChangeLayout()
+    if InCombatLockdown and InCombatLockdown() then return end
+    local name = BAGANATOR_CURRENT_PROFILE or "DEFAULT"
+    local profiles = BAGANATOR_CONFIG and BAGANATOR_CONFIG.Profiles
+    local profile = profiles and profiles[name]
+    local current = profile and profile.bag_view_type
+    local command = SlashCmdList and SlashCmdList["Baganator"]
+    if (current ~= "category" and current ~= "single") or type(command) ~= "function" then
+        print("|cff94D7FFBaganator Refresh Button|r: Can't change layout; Baganator configuration is unavailable.")
+        return
+    end
+    local nextView = current == "category" and "single" or "category"
+    command("config bag_view_type " .. nextView)
+end
+
+SLASH_BAGANATORREFRESHLAYOUT1 = "/bgrlayout"
+SlashCmdList.BAGANATORREFRESHLAYOUT = BaganatorRefreshButton_ChangeLayout
 
 SLASH_BAGANATORREFRESHBUTTON1 = "/bgrrefresh"
 SLASH_BAGANATORREFRESHBUTTON2 = "/bgrr"
@@ -104,6 +128,32 @@ local function ChooseSort()
     end
     return best
 end
+
+
+-- Trigger the exact Sort button handler Baganator provides for the backpack.
+-- This respects Baganator's current sort mode (including external sort
+-- integrations and combine-stacks-only), rather than reimplementing sorting.
+-- Only act when the backpack Sort button is visible and enabled.
+function BaganatorRefreshButton_Sort()
+    if InCombatLockdown and InCombatLockdown() then return end
+    local sort = ChooseSort()
+    if not sort then
+        print("|cff94D7FFBaganator Refresh Button|r: Open your backpack to use Sort.")
+        return
+    end
+    local backpack = ParentInfo(sort) -- first return value is backpack flag
+    if not backpack then
+        print("|cff94D7FFBaganator Refresh Button|r: Backpack Sort button is unavailable.")
+        return
+    end
+    if sort.IsEnabled and not sort:IsEnabled() then return end
+    if sort.Click then
+        sort:Click("LeftButton")
+    end
+end
+
+SLASH_BAGANATORREFRESHSORT1 = "/bgrsort"
+SlashCmdList.BAGANATORREFRESHSORT = BaganatorRefreshButton_Sort
 
 -- Use the exact same Baganator XML template as its own Sort button.
 -- The inherited UIPanelButtonTemplate owns the full normal/pushed/highlight
