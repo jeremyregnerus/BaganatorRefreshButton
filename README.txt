@@ -1,20 +1,26 @@
-Baganator Refresh Button v0.9.4 — WoW Forever
+Baganator Refresh Button v0.9.5 — WoW Forever
 ================================================
 
 Built from https://github.com/jeremyregnerus/BaganatorRefreshButton
 (main, v0.9.2). This package does not change GitHub directly.
 
-NEW: Two more assignable hotkeys (existing Refresh is unchanged)
+Keybindings (existing assigned shortcuts are preserved)
   Refresh       Clear Recent items and rebuild the Categories layout, including
                 empty-slot placeholders, without closing bags or sorting items.
-  Change Layout Toggle backpack between Categories and Single Bag. Leaves the
-                bank view setting unchanged. (/bgrlayout)
   Sort          Performs exactly the backpack's visible Sort-button left-click,
                 using Baganator's configured sorting method. (/bgrsort)
                 The backpack must be open for this action.
+  Change Layout Toggle backpack between Categories and Single Bag. Leaves the
+                bank view setting unchanged. (/bgrlayout)
 
-All three appear under Options > Keybindings > Baganator Refresh Button.
+All three appear under Options > Keybindings > Baganator Refresh Button,
+in this order: Refresh, Sort, Change Layout. The header is declared only
+once in Bindings.xml to avoid the duplicate-header LUA_WARNING.
 The existing Refresh binding identifier is unchanged so assigned keys remain.
+
+v0.9.5 changes:
+- Fixed repeated binding-header LUA_WARNING by declaring header only once.
+- Reordered bindings to Refresh, Sort, Change Layout.
 
 Original features retained:
 - Native Baganator button template, gold refresh icon and hover/pressed styles.

@@ -1,7 +1,7 @@
--- Baganator Refresh Button v0.9.4 -- WoW Forever
+-- Baganator Refresh Button v0.9.5 -- WoW Forever
 -- Manual in-place Categories view refresh.  No changes to inventory slots.
 
-local VERSION = "0.9.4"
+local VERSION = "0.9.5"
 local GLYPH_PATH = "Interface\\AddOns\\BaganatorRefreshButton\\Assets\\RefreshGlyph.tga"
 
 BINDING_HEADER_BAGANATOR_REFRESH_BUTTON = "Baganator Refresh Button"
